@@ -144,3 +144,59 @@
 @media print{.branch-prep .bp-type-char{animation:none;opacity:1}}
 /* Readable small print on the light reading column (contrast fix, 2026-11-12) */
 .branch-prep .bp-local-copy .bp-small{color:#5a6474}
+
+.commute-guide.branch-prep {
+  padding: clamp(32px, 5vw, 56px) 0;
+}
+
+.commute-guide h2 {
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+
+.commute-guide h3 {
+  font-size: 1.125rem;
+  margin: 24px 0 6px;
+}
+
+.commute-guide .commute-routes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+.commute-routes li {
+  background: #fff;
+  border: 1px solid #eadce2;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.commute-routes span,
+.commute-routes strong {
+  display: block;
+}
+
+.commute-routes strong {
+  margin: 2px 0 6px;
+}
+
+.commute-routes p {
+  margin: 0;
+}
+
+.commute-guide .commute-source {
+  font-size: .875rem;
+  color: #525d6d;
+}
+
+.hero-sub .commute-jump {
+  display: inline-block;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
