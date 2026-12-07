@@ -36,5 +36,11 @@ board=board.replace(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/
 writeFileSync('news/index.html',board);
 let sitemap=read('sitemap.xml');
 for(const p of posts){if(!sitemap.includes('<loc>'+p.url+'</loc>'))sitemap=sitemap.replace('</urlset>',`<url><loc>${p.url}</loc><lastmod>${p.date}</lastmod></url>\n</urlset>`)}
+const latestPublication = posts[0]?.date;
+if (latestPublication) {
+ const newsListing = /(<loc>https:\/\/evaw-pet-grooming\.co\.kr\/news\/<\/loc>\s*<lastmod>)(\d{4}-\d{2}-\d{2})(<\/lastmod>)/;
+ sitemap = sitemap.replace(newsListing, (entry, start, recorded, end) =>
+  latestPublication > recorded ? start + latestPublication + end : entry);
+}
 writeFileSync('sitemap.xml',sitemap);
 console.log(`News cards and ItemList synchronized: ${posts.length}`);
