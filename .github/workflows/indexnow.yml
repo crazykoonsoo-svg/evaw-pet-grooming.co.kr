@@ -1,0 +1,32 @@
+name: Notify Naver IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  statuses: read
+
+concurrency:
+  group: naver-indexnow-production
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Wait for the Vercel production deployment and submit changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INDEXNOW_KEY: 07348fa11831279ec62fa626a0101de6
+          INDEXNOW_INITIAL_BASE: 68ae58188a1a7cc033950e697d92c480184574d8
+        run: python3 scripts/submit-indexnow.py
